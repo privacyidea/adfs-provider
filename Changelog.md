@@ -1,4 +1,4 @@
-## 2026-11-25 v1.5.0
+## 2026-12-07 v1.5.0
 
 ### Features
 * "Remember this device" login. The provider can now offer a checkbox that stores a persistent cookie after a successful login, so the second factor is skipped on the next login from that browser. It has three required gates: the plugin switch `enable_remember_device=1`, an API key (the new encrypted `api_key` setting), and a privacyIDEA server that offers the feature (a `remember_device` policy, scope `auth`); it also needs `https`. The cookie is a rotating token (a replayed value is treated as theft and revokes the user's devices) and is `Secure` + `SameSite=Lax`. It is not `Strict`, because a `Strict` cookie is not sent in sign-ins that start on another site, such as a redirect from Microsoft 365 with Windows Integrated Authentication, so the device would never be recognized there; the README explains the trade-off. It is not `HttpOnly`, because an AD FS adapter cannot set a response header and the page sets the cookie with JavaScript. It works for one-time-password, push, WebAuthn and passkey logins, and for a passkey registration.
@@ -26,6 +26,7 @@
 * **Access control list of the configuration key:** the 1.5.0 MSI hardens it (see Fixes). After the installation, only `SYSTEM`, `Administrators` and the AD FS service account can read the key. If another tool or account reads the key, give it read access again. If `Install.ps1` cannot find or resolve the AD FS service account, it does not change the access control list and writes a warning.
 
 ### Other changes
+* The release workflow attaches the SBOM (`bom.json`) to the release. Before, only a release created by hand got it, so the 1.4.0 release has none.
 * The one-time-password input now uses `autocomplete="one-time-code"` instead of `new-password`. Browsers and password managers no longer offer to save the one-time password as a credential.
 * Accessibility of the login page (WCAG 2.2):
   * The one-time-password field has a visible label also when the server sends no challenge message, which is the default configuration. Before, it had only a placeholder, which disappears while the user types.
