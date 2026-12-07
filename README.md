@@ -12,7 +12,7 @@ Add multi-factor authentication to Microsoft AD FS with [privacyIDEA](https://ww
 * Passkeys and security keys (WebAuthn/FIDO2), including the registration of a passkey during the sign-in.
 * Push to the privacyIDEA Authenticator app, including push with a code that the phone shows (`push_code_to_phone`).
 * One-time passwords: HOTP, TOTP, and tokens that send the code by email or SMS.
-* Token enrollment during the sign-in with a QR code (`enroll_via_multichallenge`), also for smartphone containers.
+* Token enrollment during the sign-in, managed centrally by the privacyIDEA server: a server policy (`enroll_via_multichallenge`) decides which users enroll which token type. The user scans a QR code, also for smartphone containers.
 * Start the challenge before the user types anything (`trigger_challenges` or `send_empty_pass`), so a push or an email code is sent at once.
 * "Remember this device": skip the second factor on a known browser, for a time that the server sets.
 * Sign-in without JavaScript (one-time password and push), and in Internet Explorer 11 and the legacy Edge engine that older Office sign-in windows use.
