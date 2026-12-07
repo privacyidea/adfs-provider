@@ -3,16 +3,15 @@
 Add multi-factor authentication to Microsoft AD FS with [privacyIDEA](https://www.privacyidea.org). The provider is an AD FS authentication adapter: after AD FS has checked the password, the user confirms the sign-in with a second factor that privacyIDEA manages.
 
 **Why privacyIDEA?**
-* **One MFA server for everything.** The same privacyIDEA server, with the same users and tokens, also protects Windows logon, VPN (RADIUS), Linux, Keycloak, Shibboleth, SimpleSAMLphp, Nextcloud and more. See the [privacyIDEA plugins](https://github.com/privacyidea).
+* **One MFA server for everything.** The same privacyIDEA server, with the same users and tokens, also protects Windows logon, VPN (RADIUS), Linux, Keycloak, Shibboleth, Nextcloud and more. See the [privacyIDEA plugins](https://github.com/privacyidea).
 * **Open source, on your own servers.** privacyIDEA is free software (AGPLv3). Your users, tokens and audit log stay in your own infrastructure.
-* **Many token types, central policies.** One-time passwords, push to the privacyIDEA Authenticator app, security keys and passkeys, email and SMS. Policies on the server decide which factor a realm, a user or a client needs.
-* **Professional support.** [NetKnights](https://netknights.it), the company behind privacyIDEA, offers support and subscriptions.
+* **Many token types, central policies.** Passkeys and security keys (WebAuthn/FIDO2), push to the privacyIDEA Authenticator app, one-time passwords, email and SMS. Policies on the server decide which factor a realm, a user or a client needs.
 
 ## What the provider can do
 * Second factor for AD FS, or the primary authentication method (see [Configuration](#configuration)).
-* One-time passwords: HOTP, TOTP, and tokens that send the code by email or SMS.
+* Passkeys and security keys (WebAuthn/FIDO2), including the registration of a passkey during the sign-in.
 * Push to the privacyIDEA Authenticator app, including push with a code that the phone shows (`push_code_to_phone`).
-* WebAuthn security keys and passkeys, including the registration of a passkey during the sign-in.
+* One-time passwords: HOTP, TOTP, and tokens that send the code by email or SMS.
 * Token enrollment during the sign-in with a QR code (`enroll_via_multichallenge`), also for smartphone containers.
 * Start the challenge before the user types anything (`trigger_challenges` or `send_empty_pass`), so a push or an email code is sent at once.
 * "Remember this device": skip the second factor on a known browser, for a time that the server sets.
