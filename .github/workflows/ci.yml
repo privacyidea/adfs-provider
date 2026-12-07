@@ -72,6 +72,9 @@ jobs:
   # (driven by the provider's packages.config — currently Newtonsoft.Json). The SBOM is
   # uploaded as a build artifact on every run, and attached to the GitHub Release when one
   # is published, so each shipped version has a matching, machine-readable component list.
+  # A release that release.yml creates does not start this workflow (GitHub starts no
+  # workflow from events of the built-in token), so release.yml attaches the SBOM itself.
+  # This trigger covers a release that a person creates by hand.
   sbom:
     runs-on: windows-latest
     permissions:

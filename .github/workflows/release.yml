@@ -12,6 +12,11 @@ name: Release
 #
 # The release body is the changelog section whose header matches the tag — i.e.
 # a "## <date> vX.Y.Z" heading containing the tag (with or without a leading v).
+#
+# The second job attaches the SBOM (CycloneDX bom.json) to the release. ci.yml also
+# attaches it when a release is published, but GitHub does not start workflows from
+# events that the built-in token causes. A release that this workflow creates
+# therefore never starts ci.yml, which is why the v1.4.0 release has no SBOM.
 
 on:
   push:
@@ -88,3 +93,28 @@ jobs:
             --prerelease \
             --verify-tag
           echo "Created pre-release '$RAW_TAG'. Attach the signed .msi and flip it to latest when ready."
+
+  # Same tool, version and input as the sbom job in ci.yml, built from the tagged commit.
+  sbom:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+
+      - name: Generate SBOM (CycloneDX)
+        shell: pwsh
+        run: |
+          # Pin the tool version for reproducible, supply-chain-stable SBOM generation.
+          dotnet tool install --global CycloneDX --version 6.2.0
+          dotnet CycloneDX privacyIDEAADFSProvider\packages.config --output sbom --json --filename bom.json
+
+      - name: Attach SBOM to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: gh release upload "$env:RAW_TAG" sbom/bom.json --clobber
