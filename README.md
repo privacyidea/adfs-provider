@@ -1,5 +1,29 @@
-# Acknowledgement
-This project builds on Stephan Traub's [original provider v1.3.8.2](https://github.com/sbidy/privacyIDEA-ADFSProvider/tree/f66100713e650d134ac50fcbd3965b71ae588d47). 
+# privacyIDEA AD FS Provider
+
+Add multi-factor authentication to Microsoft AD FS with [privacyIDEA](https://www.privacyidea.org). The provider is an AD FS authentication adapter: after AD FS has checked the password, the user confirms the sign-in with a second factor that privacyIDEA manages.
+
+**Why privacyIDEA?**
+* **One MFA server for everything.** The same privacyIDEA server, with the same users and tokens, also protects Windows logon, VPN (RADIUS), Linux, Keycloak, Shibboleth, SimpleSAMLphp, Nextcloud and more. See the [privacyIDEA plugins](https://github.com/privacyidea).
+* **Open source, on your own servers.** privacyIDEA is free software (AGPLv3). Your users, tokens and audit log stay in your own infrastructure.
+* **Many token types, central policies.** One-time passwords, push to the privacyIDEA Authenticator app, security keys and passkeys, email and SMS. Policies on the server decide which factor a realm, a user or a client needs.
+* **Professional support.** [NetKnights](https://netknights.it), the company behind privacyIDEA, offers support and subscriptions.
+
+## What the provider can do
+* Second factor for AD FS, or the primary authentication method (see [Configuration](#configuration)).
+* One-time passwords: HOTP, TOTP, and tokens that send the code by email or SMS.
+* Push to the privacyIDEA Authenticator app, including push with a code that the phone shows (`push_code_to_phone`).
+* WebAuthn security keys and passkeys, including the registration of a passkey during the sign-in.
+* Token enrollment during the sign-in with a QR code (`enroll_via_multichallenge`), also for smartphone containers.
+* Start the challenge before the user types anything (`trigger_challenges` or `send_empty_pass`), so a push or an email code is sent at once.
+* "Remember this device": skip the second factor on a known browser, for a time that the server sets.
+* Sign-in without JavaScript (one-time password and push), and in Internet Explorer 11 and the legacy Edge engine that older Office sign-in windows use.
+* Login page in English, German and French, with a push check that works with a keyboard and a screen reader.
+* Realm mapping per Windows domain, UPN as the username, and forwarding of the client IP, the user agent and other headers to privacyIDEA.
+* Secrets encrypted at rest (DPAPI) in a configuration key that only administrators and AD FS can read. The debug log masks secrets.
+* MSI installer that keeps the configuration on an upgrade. From 1.5.0 on, the provider also stays enabled in AD FS.
+
+### Acknowledgement
+This project started from Stephan Traub's [privacyIDEA-ADFSProvider v1.3.8.2](https://github.com/sbidy/privacyIDEA-ADFSProvider/tree/f66100713e650d134ac50fcbd3965b71ae588d47). It has since been largely rewritten. Thanks to Stephan for the start.
 
 ## Requirements
 The [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48) is required on the target machine. It is included in-box on Windows Server 2022 and newer, but **not** on Server 2016 (ships with 4.6.2) or Server 2019 (ships with 4.7.2) — installing the ADFS role does not add it. On those versions install .NET Framework 4.8 first (it is also commonly delivered via Windows Update). `Install.ps1` checks for it and aborts with instructions if it is missing.
